@@ -1,0 +1,70 @@
+- IN:
+url : https://staging-saas-apipg.qoin.id/saas/requestin
+request :
+{
+    "Subject": "{{Subject}}",
+    "SubjectType": "{{SubjectType}}",
+    "SubjectIdentifier": "{{SubjectIdentifier}}",
+    "Action": "{{Action}}",
+    "ResourceType": "data",
+    "Resource": "data",
+    "ResourceId": "data",
+    "Data": {}
+}
+response :
+{
+    "TicketId": "{{TicketId}}",
+    "Subject": "{{Subject}}",
+    "SubjectType": "{{SubjectType}}",
+    "SubjectIdentifier": "{{SubjectIdentifier}}",
+    "Action": "{{Action}}",
+    "ResourceType": "data",
+    "Resource": "data",
+    "ResourceId": "data",
+    "Result": null,
+    "Status": "success",
+    "Message": "Success request on process",
+    "StatusCode": 200
+}
+
+
+OUT:
+url : https://staging-saas-apipg.qoin.id/saas/requestout
+request :
+{    
+    "TicketId": "{{TicketId}}",
+    "Subject": "{{Subject}}",
+    "SubjectType": "{{SubjectType}}",
+    "SubjectIdentifier": "{{SubjectIdentifier}}"
+}
+response :
+{
+   "TicketId": "{{TicketId}}",
+    "Subject": "{{Subject}}",
+    "SubjectType": "{{SubjectType}}",
+    "SubjectIdentifier": "{{SubjectIdentifier}}",
+    "Action": "{{Action}}",
+    "ResourceType": "data",
+    "Resource": "data",
+    "ResourceId": "data",
+    "Result": {},
+    "Status": "success",
+    "Message": "Success process data(success buy voucher)",
+    "StatusCode": 200
+}
+
+note :
+- Subject: master
+- SubjectType: voucher
+- SubjectIdentifier: engine
+- Terdapat header "Api-key" pada setiap endpoint IN ataupun OUT, valuenya "c2lnbmF0dXJlX2NyZWF0ZQ==-eyJjbGllbnRfaWQiOiIxMjQiLCJjbGllbnRfbmFtZSI6IlFvaW4gVGVzdGVycyIsImNsaWVudF9zZWNyZXQiOiJRVFMiLCJjcmVhdGVkX2F0IjoiMjAyNC0wMi0wMiAxMTo0MDoyMyArMDcwMCBXSUIiLCJtZW1iZXJfaWQiOiIwIiwidXNlcl9pZCI6IjI4NyJ9-fe2b3db7cd6bbe13a3800c635a8e97b238af5cddfb9bdf23d5c4bad266cbf2e7"
+- Di API IN ada header "Idempotency-Key" yang valuenya akan digenerate dulu sebagai pre-request dengan code dibawah ini
+        var moment = require('moment');
+        let id = Math.floor(Math.random() * 10) + 1;
+        var dates = moment().format(("YYYY-MM-DDTHH:MM:SS.SSS"));
+        var hash = CryptoJS.MD5(request.data + dates + id).toString();
+        console.log(hash, dates)
+        pm.environment.set("idempotency",hash);
+
+        const formattedDateTime = moment().format("YYYY-MM-DD HH:mm:ss.SSS [WIB]");
+        pm.environment.set("currentDateTimeWIB", formattedDateTime); 

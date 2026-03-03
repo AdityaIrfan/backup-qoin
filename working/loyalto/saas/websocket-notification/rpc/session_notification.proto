@@ -1,0 +1,20 @@
+syntax="proto3";
+
+package sessionnotification;
+
+option go_package="rpc/qoingrpc/server";
+
+message RequestRevokeUserPlatformTokenSessionDevice {
+    string platform_key = 1;
+    int64 user_id = 2;
+    string device_id = 3;
+}
+
+message ResponseRevokeUserPlatformTokenSessionDevice {
+    int32 code = 1;
+    string message = 2;
+}
+
+service SessionService {
+    rpc RevokeUserPlatformTokenSessionDevice(RequestRevokeUserPlatformTokenSessionDevice) returns (ResponseRevokeUserPlatformTokenSessionDevice){};
+}

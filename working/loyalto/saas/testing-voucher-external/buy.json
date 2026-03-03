@@ -1,0 +1,24 @@
+request :
+{
+    "VoucherCode": "X1M2X-Y92GM",
+    "Quantity": 1,
+    "UserType": "phone",
+    "UserValue": "62813316774123"
+}
+
+// response :
+// {
+//     "DiscountType": 2,
+//     "DiscountValue": 10000,
+//     "MasterVoucherId": 102,
+//     "Price": 8000,
+//     "Quantity": 1,
+//     "TotalPriceVoucherAccumulation": 8000,
+//     "VoucherCode": "X1M2X-Y92GM",
+//     "VoucherIds": [
+//         753
+//     ],
+//     "VoucherName": "Voucher VODKA Jahe",
+//     "VoucherType": 3,
+//     "VoucherTypeDesc": "PPOB"
+// }

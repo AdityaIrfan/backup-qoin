@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>Can Buy Voucher - Request Out using valid API Key</name>
+   <tag></tag>
+   <comment></comment>
+   <testCaseGuid>b2c3d4e5-6f7a-4789-a012-cdef34567891</testCaseGuid>
+</TestCaseEntity>

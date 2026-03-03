@@ -1,0 +1,3 @@
+- gimana cara kita efisiensi prompt biar hemat token
+- gimana misal di tengah jalan internet kita putus, sementara yang udah kebuat udah setengah, bisa ga dilanjutin?
+- gimana cara nyambungin ke IDE misal pakai cursor IDE biar kita tau yang mana perubahannya, yang mana yang kita accept dan discard
